@@ -1,7 +1,7 @@
-%global commit0 99a7decbdb9058bf5c3490d1fa025f1adb44281d
+%global commit0 9bcb5cd89bcf0f08c652ba5afcb8bd8040cde408
 
 Name:           flexgui
-Version:        20261205
+Version:        20261207
 Release:        %autorelease
 Summary:        A flexible GUI for LinuxCNC
 
@@ -59,6 +59,9 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/*.desktop
 %{python3_sitelib}/libflexgui/
 
 %changelog
+* Mon Dec 07 2026 Alec Ari <neotheuser@ymail.com> - 20261207-1
+- Bump commit
+
 * Sat Dec 05 2026 Alec Ari <neotheuser@ymail.com> - 20261205-1
 - Bump commit
 
