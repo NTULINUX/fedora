@@ -1,10 +1,10 @@
 %define debug_package %{nil}
 %define _lto_cflags %{nil}
 
-%global commit0 65f7467903029174dae789b7f89d5251ccdf8650
+%global commit0 37c3ae2e92f86a95893271317d77aa6ceea17a81
 
 Name:          linuxcnc
-Version:       20261123
+Version:       20261207
 Release:       %autorelease
 Summary:       Motion controller for CNC machines and robots
 License:       GPLv2+
@@ -190,6 +190,12 @@ cp -arLv linuxcncicon.png %{buildroot}/usr/share/icons/hicolor/48x48/apps/
 %{_includedir}/linuxcnc/*
 
 %changelog
+* Mon Dec 07 2026 Alec Ari <neotheuser@ymail.com> - 20261207-1
+- Bump commit
+
+* Sat Dec 05 2026 Alec Ari <neotheuser@ymail.com> - 20261205-1
+- Bump commit
+
 * Mon Nov 23 2026 Alec Ari <neotheuser@ymail.com> - 20261123-1
 - Bump commit
 

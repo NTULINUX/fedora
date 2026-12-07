@@ -2,11 +2,12 @@
 %global set_build_flags %{nil}
 %global __global_compiler_flags %{nil}
 
-%global commit0 2735083f3a0841a13f721b32e63ac468fe9713a4
+%global commit0 71b0a698d87ba04b3d9615b10693d7bea62003e3
 %global kver 6.18.65-rt9-lto-nopm
+%global kver_cut 6.18.65.rt9
 
 Name:           ethercat-master
-Version:        20261123
+Version:        20261205
 Release:        %autorelease
 Summary:        This is an open-source EtherCAT master implementation
 
@@ -21,10 +22,13 @@ BuildRequires:  gcc-c++
 BuildRequires:  clang
 BuildRequires:  lld
 BuildRequires:  llvm
-BuildRequires:  kernel-rt-lto-nopm
+BuildRequires:  kernel-rt-lto-nopm = %{kver_cut}
+BuildRequires:  kmod
 BuildRequires:  systemd-rpm-macros
 BuildRequires:  pkgconfig(libpci)
 BuildRequires:  pkgconfig(libmd)
+
+Requires:       kernel-rt-lto-nopm = %{kver_cut}
 
 %description
 This is an open-source EtherCAT master implementation
@@ -67,9 +71,10 @@ This is an open-source EtherCAT master implementation
 LLVM=1 make %{?_smp_mflags} all modules
 
 %install
-%{make_install} INSTALL_MOD_PATH="%{buildroot}" modules_install
+%{make_install} INSTALL_MOD_PATH="%{buildroot}" DEPMOD=true modules_install
 rm -f %{buildroot}/lib/modules/%{kver}/modules.*
 rm -rf %{buildroot}/etc/init.d
+rm -rf %{buildroot}%{_sysconfdir}/sysconfig
 
 %post
 /sbin/depmod -a %{kver}
@@ -86,7 +91,7 @@ rm -rf %{buildroot}/etc/init.d
 %license COPYING COPYING.LESSER
 /usr/bin/ethercat
 /usr/sbin/ethercatctl
-%{_sysconfdir}/*
+%config(noreplace) %{_sysconfdir}/ethercat.conf
 %{_includedir}/*
 %{_prefix}/lib/cmake/*
 %{_prefix}/lib/libethercat.*
@@ -96,6 +101,9 @@ rm -rf %{buildroot}/etc/init.d
 /lib/modules/%{kver}/ethercat
 
 %changelog
+* Sat Dec 05 2026 Alec Ari <neotheuser@ymail.com> - 20261205-1
+- Handle multiple NICs that might share the same driver, minor fixes
+
 * Mon Nov 23 2026 Alec Ari <neotheuser@ymail.com> - 20261123-1
 - Bump commit, realign with kernel-rt-lto-nopm
 
